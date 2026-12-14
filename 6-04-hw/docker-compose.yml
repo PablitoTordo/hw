@@ -13,7 +13,6 @@ services:
       - drozdovpv-my-netology-hw
     restart: always
 
-
   pushgateway:
     image: prom/pushgateway:latest
     container_name: drozdovpv-netology-pushgateway

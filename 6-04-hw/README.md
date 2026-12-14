@@ -58,9 +58,9 @@ networks:
 3. Обеспечьте внешний доступ к порту 9090 c докер-сервера.
 
 ### Решение 3
-```
-version: "3"
 
+```
+...
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -82,7 +82,9 @@ networks:
     ipam:
       config:
         - subnet: 10.5.0.0/16
+...
 ```
+[prometheus.yml](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/prometheus/prometheus.yml)
 
 ### Задание 4
 
@@ -93,22 +95,9 @@ networks:
 
 ### Решение 4
 ```
-version: "3"
-
+...
 services:
-  prometheus:
-    image: prom/prometheus:latest
-    conteiner_name: drozdovpv-netology-prometheus
-    volumes:
-      - ./prometheus/:/etc/prometheus/
-      - prometheus_data:/prometheus
-    ports:
-      - 9090:9090
-    networks:
-      - drozdovpv-my-netology-hw
-    restart: always
-
-
+...
   pushgateway:
     image: prom/pushgateway:latest
     conteiner_name: drozdovpv-netology-pushgateway
@@ -118,15 +107,13 @@ services:
      - drozdovpv-my-netology-hw
     restart: always
 
-volumes:
-  prometheus_data: {}
-
 networks:
   drozdovpv-my-netology-hw:
     driver: bridge
     ipam:
       config:
         - subnet: 10.5.0.0/16
+...
 ```
 
 ### Задание 5
@@ -140,30 +127,7 @@ networks:
 
 ### Решение 5
 ```
-version: "3"
-
 services:
-  prometheus:
-    image: prom/prometheus:latest
-    conteiner_name: drozdovpv-netology-prometheus
-    volumes:
-      - ./prometheus/:/etc/prometheus/
-      - prometheus_data:/prometheus
-    ports:
-      - 9090:9090
-    networks:
-      - drozdovpv-my-netology-hw
-    restart: always
-
-
-  pushgateway:
-    image: prom/pushgateway:latest
-    conteiner_name: drozdovpv-netology-pushgateway
-    ports:
-     - "9091:9091"
-    networks:
-     - drozdovpv-my-netology-hw
-    restart: always
 
   grafana:
     image: grafana/grafana:latest
@@ -192,13 +156,7 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 ```
-`grafana/custom.ini :`
-```
-[security]
-
-admin_user = drozdovpv
-admin_password = netology
-```
+[custom.ini](https://github.com/PablitoTordo/hw/6-04-hw/blob/main/grafana/custom.ini)
 
 ### Задание 6
 
@@ -265,7 +223,7 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 ```
-![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/2)
+![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/2.png)
 
 ### Задание 7
 
@@ -342,8 +300,8 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 ```
-![`docker ps`](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/4)
-![График](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/3)
+![`docker ps`](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/4.png)
+![График](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/3.png)
 
 ### Задание 8
 
@@ -352,4 +310,4 @@ networks:
 1. Остановите и удалите все контейнеры одной командой.
 
 ### Решение 8
-![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/5)
+![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/5.png)
