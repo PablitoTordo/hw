@@ -1,0 +1,53 @@
+version: "3"
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: drozdovpv-netology-prometheus
+    volumes:
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - drozdovpv-my-netology-hw
+    restart: always
+
+
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: drozdovpv-netology-pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - drozdovpv-my-netology-hw
+    depends_on:
+      - prometheus
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: drozdovpv-netology-grafana
+    ports:
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana:/etc/grafana
+    networks:
+      - drozdovpv-my-netology-hw
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}
+
+networks:
+  drozdovpv-my-netology-hw:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
