@@ -1,14 +1,15 @@
 # Домашнее задание к занятию "`Docker. Часть 2`" - `Дроздов Павел`
 
 ### Код решения полностью находится в этой же папке
-[docker-compose.yml](https://github.com/PablitoTordo/hw/6-04-hw/docker-compose.yml)
-[custom.ini](https://github.com/PablitoTordo/hw/6-04-hw/grafana/custom.ini)
-[alertmanager.yml](https://github.com/PablitoTordo/hw/6-04-hw/alertmanager/alertmanager.yml)
-[prometheus.yml](https://github.com/PablitoTordo/hw/6-04-hw/prometheus/prometheus.yml)
+[docker-compose.yml](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/docker-compose.yml)
+[custom.ini](https://github.com/PablitoTordo/hw/6-04-hw/blob/main/grafana/custom.ini)
+[alertmanager.yml](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/alertmanager/alertmanager.yml)
+[prometheus.yml](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/prometheus/prometheus.yml)
 
 ### Задание 1
 
-`Напишите ответ в свободной форме, не больше одного абзаца текста.`
+Напишите ответ в свободной форме, не больше одного абзаца текста.
+
 Установите Docker Compose и опишите, для чего он нужен и как может улучшить лично вашу жизнь.
 
 ### Решение 1
@@ -19,7 +20,8 @@ Docker Compose — это инструмент для управления мн�
 
 ### Задание 2
 
-`Выполните действия и приложите текст конфига на этом этапе.`
+Выполните действия и приложите текст конфига на этом этапе.
+
 Создайте файл docker-compose.yml и внесите туда первичные настройки:
    - version;
    - services;
@@ -49,7 +51,7 @@ networks:
 
 ### Задание 3
 
-`Выполните действия:`
+Выполните действия:
 
 1. Создайте конфигурацию docker-compose для Prometheus с именем контейнера <ваши фамилия и инициалы>-netology-prometheus.
 2. Добавьте необходимые тома с данными и конфигурацией (конфигурация лежит в репозитории в директории 6-04/prometheus ).
@@ -84,7 +86,7 @@ networks:
 
 ### Задание 4
 
-`Выполните действия:`
+Выполните действия:
 
 1. Создайте конфигурацию docker-compose для Pushgateway с именем контейнера <ваши фамилия и инициалы>-netology-pushgateway.
 2. Обеспечьте внешний доступ к порту 9091 c докер-сервера.
@@ -129,7 +131,7 @@ networks:
 
 ### Задание 5
 
-`Выполните действия:`
+Выполните действия:
 
 1. Создайте конфигурацию docker-compose для Grafana с именем контейнера <ваши фамилия и инициалы>-netology-grafana.
 2. Добавьте необходимые тома с данными и конфигурацией (конфигурация лежит в репозитории в директории 6-04/grafana).
@@ -200,7 +202,7 @@ admin_password = netology
 
 ### Задание 6
 
-`Выполните действия:`
+Выполните действия:
 
 1. Настройте поочередность запуска контейнеров.
 2. Настройте режимы перезапуска для контейнеров.
@@ -263,7 +265,7 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 ```
-![](https://github.com/PablitoTordo/hw/6-04-hw/img/2)
+![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/2)
 
 ### Задание 7
 
@@ -340,8 +342,8 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 ```
-![`docker ps`](https://github.com/PablitoTordo/hw/6-04-hw/img/4)
-![График](https://github.com/PablitoTordo/hw/6-04-hw/img/3)
+![`docker ps`](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/4)
+![График](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/3)
 
 ### Задание 8
 
@@ -350,4 +352,4 @@ networks:
 1. Остановите и удалите все контейнеры одной командой.
 
 ### Решение 8
-![](https://github.com/PablitoTordo/hw/6-04-hw/img/5)
+![](https://github.com/PablitoTordo/hw/blob/main/6-04-hw/img/5)
